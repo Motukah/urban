@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Urban Vogue</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100..900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #222;
+    }
+
+    nav {
+      width: 100%;
+      background: #bebdbd;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 5%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .checkout-page {
+      padding: 120px 9% 60px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 40px;
+    }
+
+    .checkout-form {
+      background: #fff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .checkout-form h2 {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      color: #111;
+    }
+
+    .checkout-form label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    .checkout-form input,
+    .checkout-form select,
+    .checkout-form textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .checkout-form input:focus,
+    .checkout-form select:focus,
+    .checkout-form textarea:focus {
+      border-color: #9FD700;
+      outline: none;
+    }
+
+    .checkout-summary {
+      background: #d1d5db;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      height: fit-content;
+    }
+
+    .checkout-summary h3 {
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .summary-item span:last-child {
+      font-weight: 600;
+    }
+
+    .checkout-total {
+      border-top: 1px solid #ccc;
+      margin-top: 15px;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #111;
+    }
+
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      margin-top: 25px;
+      background: #9FD700;
+      color: #111;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 0;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+      background: #88bf00;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    @media (max-width: 992px) {
+      .checkout-page {
+        grid-template-columns: 1fr;
+        padding: 100px 6% 60px;
+      }
+
+      .checkout-summary {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="index.html" class="logo">UrbanVogue.</a>
+    <a href="cart.html" class="cart-icon">
+      <i class="ri-shopping-bag-line"></i>
+    </a>
+  </nav>
+
+  <section class="checkout-page">
+    <form class="checkout-form">
+      <h2>Billing & Shipping Details</h2>
+      <label>Full Name</label>
+      <input type="text" placeholder="Enter your full name" required>
+
+      <label>Email Address</label>
+      <input type="email" placeholder="you@example.com" required>
+
+      <label>Phone Number</label>
+      <input type="tel" placeholder="+254 700 000 000" required>
+
+      <label>Shipping Address</label>
+      <textarea rows="3" placeholder="Street, City, Postal Code" required></textarea>
+
+      <label>Payment Method</label>
+      <select required>
+        <option value="">Select Payment Method</option>
+        <option value="mpesa">M-Pesa</option>
+        <option value="card">Credit / Debit Card</option>
+        <option value="paypal">PayPal</option>
+      </select>
+
+      <button type="submit" class="checkout-btn">Complete Purchase</button>
+    </form>
+
+    <div class="checkout-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-item">
+        <span>Subtotal</span><span>$250</span>
+      </div>
+      <div class="summary-item">
+        <span>Shipping</span><span>$20</span>
+      </div>
+      <div class="summary-item">
+        <span>Tax</span><span>$5</span>
+      </div>
+      <div class="checkout-total">
+        <span>Total</span><span>$275</span>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
